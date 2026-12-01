@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="Hyperagents 的小规模机制复现。在相同预算下分离任务程序与改进程序的跨域迁移，查看逐种子的配对结果和程序谱系。">
+  <title>Hyperagents Transfer Lab</title>
+  <link rel="stylesheet" href="atlas.css">
+  <script src="atlas.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#paired">跳至实验结果</a>
+<header class="mast shell">
+  <a class="brand" href="https://github.com/LIshuaiDong333" lang="en"><span class="imprint" aria-hidden="true">◒</span> LIshuaiDong333</a>
+  <nav aria-label="主导航"><a href="#paired">配对结果</a><a href="#archive">候选谱系</a><a href="paper-replay/">论文复算 <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main class="shell">
+<section class="hero" aria-labelledby="headline">
+  <div class="hero-type">
+    <p class="kicker">Hyperagents <i> / </i> NeurIPS 2026</p>
+    <h1 id="headline" lang="en">Hyperagents<br><em>Transfer</em> Lab.</h1>
+    <p class="deck">从清洗馆藏编号，到检索书目标题。换一项任务后，上次练好的解题程序和改进程序，哪一部分还能带来收益？</p>
+    <div class="links"><a class="solid" href="#paired">查看配对实验 <span aria-hidden="true">↓</span></a><a class="textlink" href="paper-replay/">论文表 4 复算 <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="plate" aria-labelledby="plate-title">
+    <div class="plate-label"><em lang="en">Transfer matrix</em><span>本机复现</span></div>
+    <h2 id="plate-title">迁移之后，还能提高多少？</h2>
+    <p class="plate-sub">目标域相对各自起点的提升中位数 · 百分点</p>
+    <div class="matrix" id="matrix" aria-label="选择迁移条件"></div>
+    <p id="plate-note" aria-live="polite">正在读取实验记录…</p>
+  </div>
+</section>
+<noscript><p>打开逐种子比较与程序谱系需要启用 JavaScript。也可下载<a href="data/report.json">原始实验报告</a>。</p></noscript>
+<p id="error" role="alert" hidden></p>
+<section id="paired" class="section" aria-labelledby="pair-title">
+  <div class="section-head"><div><p class="kicker">Paired measurements</p><h2 id="pair-title">同一种子，四次迁移</h2></div><a class="textlink" href="data/report.json">原始数据 <span aria-hidden="true">↗</span></a></div>
+  <p class="context" id="pair-context">每个种子在源域选出一版程序，再分别移入它的两个组件。四组共用目标域数据和搜索预算，先在验证集选优，再读取测试得分。</p>
+  <div class="measurement">
+    <div class="plot-panel">
+      <div class="plot-title"><h3>从起点到选中候选</h3><label>随机种子 <select id="seed"></select></label></div>
+      <p class="legend"><span class="open-point"></span>起点测试分 <span class="full-point"></span>选中候选测试分</p>
+      <div id="slope" class="slope" aria-label="四种条件的配对测试分数"></div>
+      <div class="plot-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+      <p id="pair-caption"></p>
+    </div>
+    <aside class="instrument"><p class="kicker">Protocol</p><h3>实验账本</h3><dl id="budget"></dl></aside>
+  </div>
+  <details class="scores"><summary>展开四组结果与实际得分</summary><div class="tablewrap"><table><thead><tr><th scope="col">迁移条件</th><th scope="col">目标起点</th><th scope="col">选中候选</th><th scope="col">提升</th></tr></thead><tbody id="values"></tbody></table></div></details>
+  <div class="contrast"><h3>固定解题程序，只迁移改进程序</h3><p id="contrast-result"></p></div>
+  <div class="case-study"><div class="case-intro"><p class="kicker">Retrieval example</p><h3>一次书名检索</h3><p>按测试顺序展示四组预测有分歧的样本。切换种子可以查看另一组记录。</p><label>测试记录 <select id="case-select"></select></label></div><div class="case-evidence" id="case-evidence"></div></div>
+</section>
+<section id="archive" class="section" aria-labelledby="archive-title">
+  <div class="section-head"><div><p class="kicker">Candidate archive</p><h2 id="archive-title">沿着一次修改往回看</h2></div></div>
+  <p class="context">每个点是一版候选程序，连线指向它产生的子代。选中任意候选，核对它从父代继承了什么，又改写了什么。</p>
+  <div class="filters"><label>运行阶段 <select id="domain"><option value="target">目标域</option><option value="source">源域</option></select></label><label>迁移条件 <select id="condition"></select></label><label>候选 <select id="candidate"></select></label><a class="seed-link" href="#paired" id="archive-seed"></a></div>
+  <div class="archive-plot"><div class="graph-title"><span id="graph-title"></span><span id="graph-key">高亮连线为当前祖先路径</span></div><canvas id="tree" aria-label="候选谱系图，可使用上方候选菜单浏览。"></canvas></div>
+  <div class="record">
+    <div><p class="kicker">Candidate record</p><h3 id="record-title"></h3><p id="record-summary"></p><p id="lineage"></p></div>
+    <div class="diffs"><div><h4>解题程序</h4><dl id="task-diff"></dl></div><div><h4>改进程序</h4><dl id="meta-diff"></dl></div></div>
+  </div>
+</section>
+<section class="sources section"><div><p class="kicker">Sources &amp; scope</p><h2>对照原论文</h2></div><div><p>本页展示小型、可枚举的编辑空间中的实测结果。作者在多个领域运行 DGM-Hyperagents，包括论文评审、机器人奖励设计和奥数证明评分。</p><div class="source-links"><a href="paper-replay/">论文表 4 复算 ↗</a><a href="https://arxiv.org/abs/2603.19461">论文原文 ↗</a><a href="https://github.com/facebookresearch/HyperAgents">作者实现 ↗</a><a href="https://github.com/LIshuaiDong333/hyperagents-transfer-lab">本项目代码 ↗</a></div></div></section>
+</main><footer class="shell"><a href="https://github.com/LIshuaiDong333">LIshuaiDong333</a><a href="#headline">返回顶部 ↑</a></footer>
+</body></html>

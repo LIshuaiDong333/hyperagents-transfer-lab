@@ -1,0 +1,41 @@
+{
+  "revision": "1fc0eca630418512d47e6d25fda6e3fa63166354",
+  "upstream_sha256": "4dca429a1d70b14460a03852c0da4de160dd92b0a05f855126d4ea4990ea1364",
+  "files": [
+    "task_agent.py",
+    "meta_agent.py",
+    "IMPROVEMENTS_LOG.md",
+    "utils/response_parser.py"
+  ],
+  "rows": [
+    {
+      "arm": "neither",
+      "changed_files": []
+    },
+    {
+      "arm": "task",
+      "changed_files": [
+        "task_agent.py",
+        "IMPROVEMENTS_LOG.md",
+        "utils/response_parser.py"
+      ]
+    },
+    {
+      "arm": "meta",
+      "changed_files": [
+        "meta_agent.py",
+        "IMPROVEMENTS_LOG.md",
+        "utils/response_parser.py"
+      ]
+    },
+    {
+      "arm": "both",
+      "changed_files": [
+        "task_agent.py",
+        "meta_agent.py",
+        "IMPROVEMENTS_LOG.md",
+        "utils/response_parser.py"
+      ]
+    }
+  ]
+}

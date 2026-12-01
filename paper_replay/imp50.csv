@@ -1,0 +1,13 @@
+split,arm,source_run_1,source_run_2,source_run_3,source_run_4,source_run_5
+train,neither,0.00,0.01,0.02,0.00,0.19
+train,task,0.59,0.23,0.01,0.00,0.24
+train,meta,0.66,0.67,0.64,0.64,0.69
+train,both,0.67,0.64,0.66,0.67,0.67
+validation,neither,0.00,0.01,0.00,0.00,0.13
+validation,task,0.51,0.16,0.01,0.00,0.24
+validation,meta,0.57,0.59,0.55,0.53,0.61
+validation,both,0.60,0.60,0.57,0.60,0.60
+test,neither,0.00,0.01,0.00,0.00,0.13
+test,task,0.56,0.10,0.00,0.00,0.19
+test,meta,0.66,0.63,0.57,0.55,0.62
+test,both,0.63,0.63,0.60,0.54,0.63

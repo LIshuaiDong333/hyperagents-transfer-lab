@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f5ec"><title>表 4 · Hyperagents Transfer Lab</title>
+<link rel="stylesheet" href="paper.css"><script src="paper.js" defer></script></head>
+<body><a class="skip" href="#observations">跳到实验结果</a><main>
+<nav><a href="../" lang="en">← Hyperagents Transfer Lab</a><a href="data.json">复算数据 ↗</a></nav>
+<header><p class="kicker" lang="en">Hyperagents · Appendix D.5</p><h1>迁移的是<br><em>哪种能力？</em></h1>
+<p class="lead">作者从论文评审与机器人奖励设计的五次源运行中选出五个智能体，再把它们拆开迁移到奥数证明评分。每个来源都有四种迁移方式，同一个问题因此有四个可比较的答案。</p></header>
+<section id="observations"><div class="section-title"><h2>五次源运行，四种迁移</h2><a href="https://arxiv.org/pdf/2603.19461v2#page=39">论文表 4 ↗</a></div>
+<p>目标阶段每次有 50 次改进机会，每一轮都使用本组起始的改进器。留出测试分数来自按验证集选定的个体。下图的单位是准确率增量，从 0 到 1。</p>
+<div class="controls"><label>评测数据 <select id="split"><option value="test" selected>留出测试</option><option value="validation">验证集</option><option value="train">训练筛选</option></select></label>
+<label>汇总方式 <select id="stat"><option value="median" selected>中位数</option><option value="mean">均值</option></select></label></div>
+<div class="chart" id="bars" aria-label="各组分数和百分位引导区间"></div>
+<p id="summary" class="note" aria-live="polite"></p>
+<div class="section-title mini"><h3>按来源查看配对结果</h3><label>源运行 <select id="source"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+<div id="pair" class="pair"></div><p class="note" id="pair-note" aria-live="polite"></p>
+<details><summary>读数与复算范围</summary><p>作者的结果分支公开了三个数据切分、四种条件、每种五个运行级数值。此页直接从这些数值重算，不需要模型调用。切换均值和中位数时，区间也随对应统计量重新计算。每组只有五次运行，这些区间的分辨率有限。</p>
+<p>测试时先在验证集选个体，再到 100 道留出题上评分。作者记录的初始测试准确率为 0，所以该表的测试增量与所选个体的测试准确率在数值上相等。</p></details></section>
+<section><div class="section-title"><h2>一次迁移到底带走哪些文件？</h2><a href="components.json">实测记录 ↗</a></div>
+<p>用作者固定版本的补丁过滤函数处理同一个四文件示例，再将结果应用到全新的工作目录。选择一种迁移方式，查看实际发生变化的文件。</p>
+<label>迁移方式 <select id="filter"><option value="neither">均不迁移</option><option value="task">仅解题器</option><option value="meta" selected>仅改进器</option><option value="both">两者均迁移</option></select></label>
+<ul id="files"></ul><p class="note" id="filter-note" aria-live="polite"></p>
+<p>作者的两个重置开关分别过滤解题器、改进器的代码。谱系补丁里的公共日志和辅助程序可以跟随任一单组件迁移。这个文件实验解释了表 4 的消融边界。[<a href="https://github.com/facebookresearch/HyperAgents/blob/1fc0eca630418512d47e6d25fda6e3fa63166354/outputs/exps_transfer_isolation/RESULTS_transfer_isolation.md">作者的实验记录</a>]</p></section>
+<footer><a href="../">← 本机小规模迁移实验</a><a href="https://github.com/LIshuaiDong333/hyperagents-transfer-lab">源代码与运行命令 ↗</a></footer>
+<p role="alert" id="failure"></p></main></body></html>
