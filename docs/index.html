@@ -8,6 +8,7 @@
   <title>Hyperagents Transfer Lab</title>
   <link rel="stylesheet" href="atlas.css">
   <script src="atlas.js" defer></script>
+  <script src="source-selection.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#paired">跳至实验结果</a>
@@ -22,6 +23,7 @@
     <h1 id="headline" lang="en">Hyperagents<br><em>Transfer</em> Lab.</h1>
     <p class="deck">从清洗馆藏编号，到检索书目标题。换一项任务后，上次练好的解题程序和改进程序，哪一部分还能带来收益？</p>
     <div class="links"><a class="solid" href="#paired">查看配对实验 <span aria-hidden="true">↓</span></a><a class="textlink" href="paper-replay/">论文表 4 复算 <span aria-hidden="true">↗</span></a></div>
+    <a class="textlink" href="#source-selection">更换源节点选择策略 ↓</a>
   </div>
   <div class="plate" aria-labelledby="plate-title">
     <div class="plate-label"><em lang="en">Transfer matrix</em><span>本机复现</span></div>
@@ -49,6 +51,15 @@
   <details class="scores"><summary>展开四组结果与实际得分</summary><div class="tablewrap"><table><thead><tr><th scope="col">迁移条件</th><th scope="col">目标起点</th><th scope="col">选中候选</th><th scope="col">提升</th></tr></thead><tbody id="values"></tbody></table></div></details>
   <div class="contrast"><h3>固定解题程序，只迁移改进程序</h3><p id="contrast-result"></p></div>
   <div class="case-study"><div class="case-intro"><p class="kicker">Retrieval example</p><h3>一次书名检索</h3><p>按测试顺序展示四组预测有分歧的样本。切换种子可以查看另一组记录。</p><label>测试记录 <select id="case-select"></select></label></div><div class="case-evidence" id="case-evidence"></div></div>
+</section>
+<section id="source-selection" class="section" aria-labelledby="selector-title">
+  <div class="section-head"><div><p class="kicker">Archive selection</p><h2 id="selector-title">从哪一代开始迁移？</h2></div><a href="data/source-selection.json">重放数据 ↗</a></div>
+  <p class="context">每棵源归档树有 33 个节点。试着选本身得分最高的节点，或按后代的改善选择节点。增长策略至少要求三个后代，折扣越小，越看重近代。每种策略均按相同预算重跑四种迁移条件。</p>
+  <div class="filters"><label>源节点策略 <select id="selector-choice"><option value="near">增长折扣 0.2</option><option value="reference">增长折扣 0.6（原策略）</option><option value="deep">增长折扣 1.0</option><option value="validation" selected>最高源验证分</option><option value="root">初始根</option></select></label>
+    <label>随机种子 <select id="selector-seed"><option value="all">全部种子</option></select></label></div>
+  <p id="selector-result" class="context" role="status">正在读取选择策略重放…</p>
+  <div class="tablewrap"><table><caption>同一批测试查询的正确数</caption><thead><tr><th>迁移条件</th><th>迁入时</th><th>16 次提案后</th><th>终点与原策略之差</th></tr></thead><tbody id="selector-rows"></tbody></table></div>
+  <details class="scores"><summary>查看选中的源节点及其验证分</summary><div class="tablewrap"><table><thead><tr><th>种子</th><th>本策略节点</th><th>原策略节点</th><th>本策略节点源验证正确率</th></tr></thead><tbody id="selector-nodes"></tbody></table></div></details>
 </section>
 <section id="archive" class="section" aria-labelledby="archive-title">
   <div class="section-head"><div><p class="kicker">Candidate archive</p><h2 id="archive-title">沿着一次修改往回看</h2></div></div>

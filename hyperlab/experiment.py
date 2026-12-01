@@ -117,6 +117,14 @@ def transplant(node, arm):
     return task, meta
 
 
+def target_search(node, arm, seed, train, validation):
+    task, meta = transplant(node, arm)
+    archive = grow("target", seed, task, meta, BUDGET["target_proposals"], False, train, validation)
+    # Include the unchanged root. Ties retain the earliest candidate.
+    winner = max(archive, key=lambda n: n["validation"])["id"]
+    return archive, winner
+
+
 def one_run(seed):
     source = grow("source", seed, (), Meta(), BUDGET["source_proposals"], True,
                   split("source", seed, "train"), split("source", seed, "validation"))
@@ -124,11 +132,7 @@ def one_run(seed):
     train, valid = split("target", seed, "train"), split("target", seed, "validation")
     winners, archives = {}, {}
     for arm in ARMS:
-        task, meta = transplant(source[selected], arm)
-        archive = grow("target", seed, task, meta, BUDGET["target_proposals"], False, train, valid)
-        archives[arm] = archive
-        # Include the unchanged root. Ties retain the earliest candidate.
-        winners[arm] = max(archive, key=lambda n: n["validation"])["id"]
+        archives[arm], winners[arm] = target_search(source[selected], arm, seed, train, valid)
 
     # The held-out test set first comes into existence after all four winners are frozen.
     test = split("target", seed, "test")
