@@ -1,0 +1,21 @@
+name: Reproduce experiments
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [experiments, upstream]
+    name: ${{ matrix.suite }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.suite == 'upstream'
+        run: python -m pip install numpy==1.26.4 scipy==1.13.1
+      - run: bash ci/verify.sh ${{ matrix.suite }}
