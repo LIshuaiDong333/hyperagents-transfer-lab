@@ -1,5 +1,7 @@
 # Hyperagents Transfer Lab
 
+[![复算状态](https://github.com/LIshuaiDong333/hyperagents-transfer-lab/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/LIshuaiDong333/hyperagents-transfer-lab/actions/workflows/reproduce.yml) · [Linux 实测与复算](docs/linux-reproduction.md) · [软件引用](CITATION.cff)
+
 一种智能体解题，另一种智能体为它提出修改。换到新任务后，带走解题器、带走改进器，还是两者都带，哪一种更有用？
 
 **[打开交互实验](https://lishuaidong333.github.io/hyperagents-transfer-lab/)**　·　[复算原论文表 4](https://lishuaidong333.github.io/hyperagents-transfer-lab/paper-replay/)　·　[实验协议与数据](docs/method.md)
@@ -44,12 +46,13 @@ Hyperagents（NeurIPS 2026）的附录 D.5 有一个可以独立核对的对照�
 
 ```sh
 python -m hyperlab --check
+python -m hyperlab.source_selection --check
 python paper_replay/replay.py --check
 python -m unittest discover -s tests -v
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-两个 `--check` 命令都重新计算数据，再与仓库中的 JSON 逐字节比较。最后一条命令会在 `http://127.0.0.1:8000/` 启动本地展厅。要尝试新种子，可以运行 `python -m hyperlab --seeds 101 103 --output replays/fresh.json`。
+三个 `--check` 命令都重新计算数据，再与仓库中的 JSON 逐字节比较。最后一条命令会在 `http://127.0.0.1:8000/` 启动本地展厅。要尝试新种子，可以运行 `python -m hyperlab --seeds 101 103 --output replays/fresh.json`。
 
 ## 核验上游实现
 

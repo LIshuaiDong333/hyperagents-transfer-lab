@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+type: software
+title: "Hyperagents Transfer Lab"
+authors:
+  - family-names: Dong
+    given-names: Lishuai
+version: 0.1.0
+message: "Cite this software for the transfer lab and its experiments. Please also cite the Hyperagents paper when discussing its methods or published results."
+repository-code: "https://github.com/LIshuaiDong333/hyperagents-transfer-lab"
+url: "https://github.com/LIshuaiDong333/hyperagents-transfer-lab/releases/tag/v0.1.0"
+references:
+  - type: article
+    title: "Hyperagents"
+    year: 2026
+    url: "https://arxiv.org/abs/2603.19461v2"
+    authors:
+      - family-names: Zhang
+        given-names: Jenny
+      - family-names: Zhao
+        given-names: Bingchen
+      - family-names: Yang
+        given-names: Wannan
+      - family-names: Foerster
+        given-names: Jakob
+      - family-names: Clune
+        given-names: Jeff
+      - family-names: Jiang
+        given-names: Minqi
+      - family-names: Devlin
+        given-names: Sam
+      - family-names: Shavrina
+        given-names: Tatiana
